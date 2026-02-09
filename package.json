@@ -46,7 +46,7 @@
     "winston-daily-rotate-file": "^4.7.1",
     "node-cron": "^3.0.3",
     "uuid": "^9.0.1",
-    "date-fns": "^3.0.6",
+    "date-fns": "^2.30.0",
     "date-fns-tz": "^2.0.0"
   },
   "devDependencies": {

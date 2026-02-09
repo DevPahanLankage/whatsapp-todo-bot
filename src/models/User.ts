@@ -1,4 +1,4 @@
-import { db } from './index';
+import { db } from '../database';
 import { logger } from '../utils/logger';
 
 export interface User {

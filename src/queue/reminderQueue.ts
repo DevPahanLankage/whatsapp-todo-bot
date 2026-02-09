@@ -1,4 +1,4 @@
-import { Queue, QueueScheduler } from 'bullmq';
+import { Queue } from 'bullmq';
 import IORedis from 'ioredis';
 import { config } from '../config';
 import { logger } from '../utils/logger';
@@ -21,7 +21,6 @@ connection.on('connect', () => {
 // Create reminder queue
 export const reminderQueue = {
   queue: new Queue('reminders', { connection }),
-  scheduler: new QueueScheduler('reminders', { connection }),
 
   /**
    * Schedule a reminder to be sent at specific time
@@ -133,7 +132,6 @@ export const reminderQueue = {
    */
   async close(): Promise<void> {
     await this.queue.close();
-    await this.scheduler.close();
     await connection.quit();
     logger.info('Reminder queue closed');
   },

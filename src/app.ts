@@ -2,11 +2,11 @@ import express, { Request, Response, NextFunction } from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 import rateLimit from 'express-rate-limit';
-import { config } from '../config';
-import { logger } from '../utils/logger';
-import { WebhookController } from '../controllers/webhook.controller';
-import { db } from '../database';
-import { reminderQueue } from '../queue/reminderQueue';
+import { config } from './config';
+import { logger } from './utils/logger';
+import { WebhookController } from './controllers/webhook.controller';
+import { db } from './database';
+import { reminderQueue } from './queue/reminderQueue';
 
 const app = express();
 const webhookController = new WebhookController();
